@@ -1,8 +1,19 @@
 import { useState } from "react";
 import {
-  AppBar, Toolbar, Typography, IconButton,
-  Badge, Button, Box, Drawer, List, ListItem,
-  ListItemText, ListItemButton, Divider, Tooltip
+  AppBar,
+  Toolbar,
+  Typography,
+  IconButton,
+  Badge,
+  Button,
+  Box,
+  Drawer,
+  List,
+  ListItem,
+  ListItemText,
+  ListItemButton,
+  Divider,
+  Tooltip,
 } from "@mui/material";
 import {
   MenuBook as MenuBookIcon,
@@ -29,15 +40,21 @@ function Navbar() {
   const [drawerOpen, setDrawerOpen] = useState(false);
 
   const navLinks = [
-    { label: t("home"),    path: "/home" },
-    { label: t("browse"),  path: "/browse" },
-    { label: t("profile"), path: "/profile" },
+    { label: t("home"), path: "/home" },
+    { label: t("browse"), path: "/browse" },
+    ...(currentUser
+      ? [{ label: t("profile"), path: "/profile" }]
+      : [
+          { label: t("login"), path: "/login" },
+          { label: t("register"), path: "/register" },
+        ]),
   ];
 
   async function handleLogout() {
     try {
       await logout();
-      navigate("/login");
+      setDrawerOpen(false);
+      navigate("/home");
     } catch (err) {
       console.error(err);
     }
@@ -55,18 +72,18 @@ function Navbar() {
           bgcolor: "white",
           borderBottom: "1px solid #D4C5A9",
           color: "text.primary",
-        }}
-      >
-        <Toolbar sx={{ justifyContent: "space-between", minHeight: { xs: 60, md: 68 } }}>
-
-          
+        }}>
+        <Toolbar
+          sx={{
+            justifyContent: "space-between",
+            minHeight: { xs: 60, md: 68 },
+          }}>
           <Box
             display="flex"
             alignItems="center"
             gap={1.5}
             sx={{ cursor: "pointer" }}
-            onClick={() => navigate("/home")}
-          >
+            onClick={() => navigate("/home")}>
             <Box
               sx={{
                 width: 38,
@@ -78,8 +95,7 @@ function Navbar() {
                 justifyContent: "center",
                 boxShadow: "0 2px 8px rgba(27,58,92,0.30)",
                 flexShrink: 0,
-              }}
-            >
+              }}>
               <MenuBookIcon sx={{ color: "white", fontSize: 20 }} />
             </Box>
             <Typography
@@ -90,13 +106,11 @@ function Navbar() {
                 color: "#1B3A5C",
                 fontSize: "1.2rem",
                 letterSpacing: -0.3,
-              }}
-            >
+              }}>
               {t("app_name")}
             </Typography>
           </Box>
 
-          
           <Box sx={{ display: { xs: "none", md: "flex" }, gap: 0.5 }}>
             {navLinks.map((link) => {
               const active = location.pathname === link.path;
@@ -133,18 +147,14 @@ function Navbar() {
                     "&:hover::after": {
                       transform: "translateX(-50%) scaleX(1)",
                     },
-                  }}
-                >
+                  }}>
                   {link.label}
                 </Button>
               );
             })}
           </Box>
 
-            
           <Box display="flex" alignItems="center" gap={0.5}>
-
-            
             <Tooltip title={t("language")}>
               <IconButton
                 onClick={toggleLanguage}
@@ -161,10 +171,12 @@ function Navbar() {
                     borderColor: "#4A7BA7",
                     color: "#1B3A5C",
                   },
-                }}
-              >
+                }}>
                 <LanguageIcon fontSize="small" />
-                <Typography variant="caption" fontWeight={700} fontSize="0.7rem">
+                <Typography
+                  variant="caption"
+                  fontWeight={700}
+                  fontSize="0.7rem">
                   {currentLang === "en" ? "AR" : "EN"}
                 </Typography>
               </IconButton>
@@ -177,8 +189,7 @@ function Navbar() {
                   color: "#1B3A5C",
                   borderRadius: "8px",
                   "&:hover": { bgcolor: "#EAF0F8", color: "#1B3A5C" },
-                }}
-              >
+                }}>
                 <Badge
                   badgeContent={cartCount}
                   showZero
@@ -189,44 +200,45 @@ function Navbar() {
                       fontWeight: 700,
                       fontSize: "0.68rem",
                     },
-                  }}
-                >
+                  }}>
                   <CartIcon />
                 </Badge>
               </IconButton>
             </Tooltip>
 
-            
-            <Tooltip title={t("profile")}>
-              <IconButton
-                onClick={() => navigate("/profile")}
-                sx={{
-                  display: { xs: "none", md: "flex" },
-                  color: "#1B3A5C",
-                  borderRadius: "8px",
-                  "&:hover": { bgcolor: "#EAF0F8", color: "#1B3A5C" },
-                }}
-              >
-                <PersonIcon />
-              </IconButton>
-            </Tooltip>
+            {currentUser && (
+              <Tooltip title={t("profile")}>
+                <IconButton
+                  onClick={() => navigate("/profile")}
+                  sx={{
+                    display: { xs: "none", md: "flex" },
+                    color: "#1B3A5C",
+                    borderRadius: "8px",
+                    "&:hover": { bgcolor: "#EAF0F8", color: "#1B3A5C" },
+                  }}>
+                  <PersonIcon />
+                </IconButton>
+              </Tooltip>
+            )}
 
-            
-            <Tooltip title={t("logout")}>
-              <IconButton
-                onClick={handleLogout}
-                sx={{
-                  display: { xs: "none", md: "flex" },
-                  color: "#1B3A5C",
-                  borderRadius: "8px",
-                  "&:hover": { bgcolor: "rgba(185,28,28,0.06)", color: "error.main" },
-                }}
-              >
-                <LogoutIcon />
-              </IconButton>
-            </Tooltip>
+            {currentUser && (
+              <Tooltip title={t("logout")}>
+                <IconButton
+                  onClick={handleLogout}
+                  sx={{
+                    display: { xs: "none", md: "flex" },
+                    color: "#1B3A5C",
+                    borderRadius: "8px",
+                    "&:hover": {
+                      bgcolor: "rgba(185,28,28,0.06)",
+                      color: "error.main",
+                    },
+                  }}>
+                  <LogoutIcon />
+                </IconButton>
+              </Tooltip>
+            )}
 
-            
             <IconButton
               onClick={() => setDrawerOpen(true)}
               sx={{
@@ -234,15 +246,13 @@ function Navbar() {
                 color: "#1B3A5C",
                 border: "1px solid #D4C5A9",
                 borderRadius: "8px",
-              }}
-            >
+              }}>
               <MenuIcon />
             </IconButton>
           </Box>
         </Toolbar>
       </AppBar>
 
-      
       <Drawer
         anchor={currentLang === "ar" ? "right" : "left"}
         open={drawerOpen}
@@ -254,10 +264,8 @@ function Navbar() {
             border: "none",
             boxShadow: "4px 0 24px rgba(26,18,8,0.12)",
           },
-        }}
-      >
+        }}>
         <Box sx={{ p: 3 }}>
-          
           <Box display="flex" alignItems="center" gap={1.5} mb={2}>
             <Box
               sx={{
@@ -268,8 +276,7 @@ function Navbar() {
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-              }}
-            >
+              }}>
               <MenuBookIcon sx={{ color: "white", fontSize: 18 }} />
             </Box>
             <Typography
@@ -279,13 +286,11 @@ function Navbar() {
                 fontWeight: 700,
                 color: "#1B3A5C",
                 fontSize: "1.1rem",
-              }}
-            >
+              }}>
               {t("app_name")}
             </Typography>
           </Box>
 
-          
           {currentUser && (
             <Box
               sx={{
@@ -294,9 +299,11 @@ function Navbar() {
                 p: 1.5,
                 mb: 2,
                 border: "1px solid #D4C5A9",
-              }}
-            >
-              <Typography variant="caption" color="text.secondary" fontWeight={500}>
+              }}>
+              <Typography
+                variant="caption"
+                color="text.secondary"
+                fontWeight={500}>
                 {currentUser.email}
               </Typography>
             </Box>
@@ -304,7 +311,6 @@ function Navbar() {
 
           <Divider sx={{ mb: 1 }} />
 
-          
           <List sx={{ px: 0 }}>
             {navLinks.map((link) => {
               const active = location.pathname === link.path;
@@ -334,8 +340,7 @@ function Navbar() {
                         },
                       },
                       "&:hover": { bgcolor: "rgba(27,58,92,0.05)" },
-                    }}
-                  >
+                    }}>
                     <ListItemText
                       primary={link.label}
                       primaryTypographyProps={{
@@ -350,26 +355,35 @@ function Navbar() {
             })}
           </List>
 
-          <Divider sx={{ my: 1 }} />
+          {currentUser && (
+            <>
+              <Divider sx={{ my: 1 }} />
 
-          
-          <List>
-            <ListItem disablePadding>
-              <ListItemButton
-                onClick={handleLogout}
-                sx={{
-                  borderRadius: 2,
-                  "&:hover": { bgcolor: "rgba(185,28,28,0.06)" },
-                }}
-              >
-                <LogoutIcon sx={{ mr: 1.5, color: "error.main" }} fontSize="small" />
-                <ListItemText
-                  primary={t("logout")}
-                  primaryTypographyProps={{ fontWeight: 500, fontSize: "0.9rem", color: "error.main" }}
-                />
-              </ListItemButton>
-            </ListItem>
-          </List>
+              <List>
+                <ListItem disablePadding>
+                  <ListItemButton
+                    onClick={handleLogout}
+                    sx={{
+                      borderRadius: 2,
+                      "&:hover": { bgcolor: "rgba(185,28,28,0.06)" },
+                    }}>
+                    <LogoutIcon
+                      sx={{ mr: 1.5, color: "error.main" }}
+                      fontSize="small"
+                    />
+                    <ListItemText
+                      primary={t("logout")}
+                      primaryTypographyProps={{
+                        fontWeight: 500,
+                        fontSize: "0.9rem",
+                        color: "error.main",
+                      }}
+                    />
+                  </ListItemButton>
+                </ListItem>
+              </List>
+            </>
+          )}
         </Box>
       </Drawer>
     </>

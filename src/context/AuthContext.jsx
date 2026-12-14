@@ -8,6 +8,7 @@ import {
   onAuthStateChanged
 } from "firebase/auth";
 import { auth, googleProvider, facebookProvider } from "../firebase/firebaseConfig";
+import LoadingSpinner from "../components/LoadingSpinner";
 
 const AuthContext = createContext();
 
@@ -55,7 +56,11 @@ export function AuthProvider({ children }) {
 
   return (
     <AuthContext.Provider value={value}>
-      {!loadingAuth && children}
+      {loadingAuth ? (
+        <LoadingSpinner minHeight="100dvh" />
+      ) : (
+        children
+      )}
     </AuthContext.Provider>
   );
 }

@@ -1,4 +1,4 @@
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
 import Login from "../pages/Login";
 import Register from "../pages/Register";
 import Home from "../pages/Home";
@@ -9,19 +9,38 @@ import BookDetail from "../pages/BookDetail";
 import ProtectedRoute from "../components/ProtectedRoute";
 import Checkout from "../pages/Checkout";
 
-
 function AppRoutes() {
   return (
     <Routes>
+      {/* Default landing page */}
+      <Route path="/" element={<Navigate to="/home" replace />} />
+
+      {/* Public routes */}
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
-      <Route path="/" element={<Login />} />
-      <Route path="/home" element={<ProtectedRoute><Home /></ProtectedRoute>} />
-      <Route path="/browse" element={<ProtectedRoute><Browse /></ProtectedRoute>} />
-      <Route path="/cart" element={<ProtectedRoute><Cart /></ProtectedRoute>} />
-      <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
-      <Route path="/checkout" element={<ProtectedRoute><Checkout /></ProtectedRoute>} />
-      <Route path="/book/*" element={<ProtectedRoute><BookDetail /></ProtectedRoute>} />
+      <Route path="/home" element={<Home />} />
+      <Route path="/browse" element={<Browse />} />
+      <Route path="/cart" element={<Cart />} />
+      <Route path="/book/*" element={<BookDetail />} />
+
+      {/* Protected routes */}
+      <Route
+        path="/profile"
+        element={
+          <ProtectedRoute>
+            <Profile />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/checkout"
+        element={
+          <ProtectedRoute>
+            <Checkout />
+          </ProtectedRoute>
+        }
+      />
     </Routes>
   );
 }

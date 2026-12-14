@@ -15,6 +15,7 @@ import { useParams, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useCart } from "../context/CartContext";
 import { getBookDetails, getAuthorDetails, getCoverUrl } from "../api/openLibrary";
+import LoadingSpinner from "../components/LoadingSpinner";
 
 function BookDetail() {
   const { t } = useTranslation();
@@ -71,11 +72,7 @@ function BookDetail() {
   }
 
   if (loading) {
-    return (
-      <Box display="flex" justifyContent="center" alignItems="center" minHeight="60vh" gap={2}>
-        <CircularProgress size={52} sx={{ color: "#C9A227" }} />
-      </Box>
-    );
+    return <LoadingSpinner minHeight="80vh" />;
   }
 
   if (error) {

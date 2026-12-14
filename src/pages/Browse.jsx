@@ -9,6 +9,7 @@ import { useTranslation } from "react-i18next";
 import { useLocation } from "react-router-dom";
 import { searchBooks, getBooksBySubject } from "../api/openLibrary";
 import BookCard from "../components/BookCard";
+import LoadingSpinner from "../components/LoadingSpinner";
 
 const GENRES = [
   { label: "All",     value: "fiction"  },
@@ -228,9 +229,7 @@ function Browse() {
         )}
 
         {loading ? (
-          <Box display="flex" justifyContent="center" alignItems="center" mt={10} gap={2}>
-            <CircularProgress size={52} sx={{ color: "#C9A227" }} />
-          </Box>
+          <LoadingSpinner minHeight="60vh" />
         ) : (
           <Grid container spacing={3}>
             {sortedBooks.map((book) => (

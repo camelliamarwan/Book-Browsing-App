@@ -39,7 +39,7 @@ function Register() {
       setError("");
       setLoading(true);
       await register(formData.email, formData.password);
-      navigate("/");
+      navigate("/home");
     } catch (err) {
       setError(err.message);
     } finally {
@@ -52,7 +52,7 @@ function Register() {
       setError("");
       setLoading(true);
       await loginWithGoogle();
-      navigate("/");
+      navigate("/home");
     } catch (err) {
       setError(err.message);
     } finally {

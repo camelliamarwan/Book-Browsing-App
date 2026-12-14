@@ -7,6 +7,7 @@ import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { getBooksBySubject } from "../api/openLibrary";
 import BookCard from "../components/BookCard";
+import LoadingSpinner from "../components/LoadingSpinner";
 
 const CATEGORIES = [
   { label: "Fiction",  value: "fiction",  emoji: "📖", gradient: "linear-gradient(145deg, #1B3A5C, #2A5280)" },
@@ -278,9 +279,7 @@ function Home() {
         {error && <Alert severity="error" sx={{ mb: 3 }}>{error}</Alert>}
 
         {loading ? (
-          <Box display="flex" justifyContent="center" alignItems="center" mt={8} gap={2}>
-            <CircularProgress size={48} sx={{ color: "#C9A227" }} />
-          </Box>
+          <LoadingSpinner minHeight="40vh" size={48} />
         ) : (
           <Grid container spacing={3}>
             {featuredBooks.map((book) => (
